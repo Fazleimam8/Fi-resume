@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fazle Imam — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a1628;
+  --navy2:#0f2744;
+  --blue:#1a4b8c;
+  --accent:#2e7eed;
+  --accent2:#5b9ef7;
+  --teal:#0ea5c9;
+  --text:#0f172a;
+  --text2:#475569;
+  --text3:#94a3b8;
+  --bg:#f0f4fa;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --border2:#cbd5e1;
+  --green:#059669;
+  --green-bg:#d1fae5;
+  --amber:#d97706;
+  --amber-bg:#fef3c7;
+  --tag-bg:#eff6ff;
+  --tag-text:#1d4ed8;
+  --sidebar-bg:#0a1628;
+  --radius:14px;
+  --shadow:0 4px 24px rgba(10,22,40,0.10);
+  --shadow-lg:0 12px 48px rgba(10,22,40,0.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+
+/* ─── TOP NAV ─────────────────────────────────────────── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:58px}
+.topbar-brand{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:-0.3px}
+.topbar-brand span{color:var(--accent2)}
+.topbar-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .18s ease}
+.btn-ghost{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.15)}
+.btn-ghost:hover{background:rgba(255,255,255,0.14)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#1d6bde;transform:translateY(-1px)}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:#047857}
+.btn-print{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.btn-print:hover{background:rgba(255,255,255,0.18)}
+
+/* ─── LAYOUT ──────────────────────────────────────────── */
+.page{display:flex;min-height:100vh;padding-top:58px}
+.config-panel{width:380px;flex-shrink:0;background:var(--navy);border-right:1px solid rgba(255,255,255,0.07);height:calc(100vh - 58px);position:sticky;top:58px;overflow-y:auto;display:flex;flex-direction:column;transition:transform .3s ease;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.1) transparent}
+.config-panel.hidden{transform:translateX(-100%);position:fixed;z-index:900}
+.resume-area{flex:1;padding:36px 40px;max-width:900px;margin:0 auto;width:100%;transition:margin-left .3s ease}
+.resume-area.full{max-width:860px;margin:0 auto}
+
+/* ─── CONFIG PANEL ────────────────────────────────────── */
+.cp-header{padding:20px 22px 16px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--navy);z-index:10}
+.cp-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.cp-title .ico{font-size:16px}
+.cp-tabs{display:flex;gap:2px;padding:10px 16px;background:rgba(0,0,0,0.2);border-bottom:1px solid rgba(255,255,255,0.06)}
+.cp-tab{flex:1;padding:7px 6px;text-align:center;font-size:12px;font-weight:500;color:rgba(255,255,255,0.5);cursor:pointer;border-radius:6px;transition:all .15s;border:none;background:transparent;font-family:'DM Sans',sans-serif}
+.cp-tab.active{background:rgba(255,255,255,0.1);color:#fff}
+.cp-section{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.cp-section-title{font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.cp-field{margin-bottom:12px}
+.cp-label{font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:5px;display:block;font-weight:500}
+.cp-input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:8px 11px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border .15s}
+.cp-input:focus{border-color:var(--accent2)}
+.cp-input::placeholder{color:rgba(255,255,255,0.25)}
+.cp-textarea{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:9px 11px;color:#fff;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:80px;transition:border .15s;line-height:1.55}
+.cp-textarea:focus{border-color:var(--accent2)}
+.cp-textarea::placeholder{color:rgba(255,255,255,0.25)}
+.cp-select{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:8px 11px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer}
+.cp-select option{background:#1e3a5f;color:#fff}
+.cp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.job-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:12px;margin-bottom:10px;position:relative}
+.job-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.job-card-num{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent2);font-weight:500}
+.job-card-del{background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.25);color:#f87171;font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.job-card-del:hover{background:rgba(220,38,38,0.3)}
+.btn-add{width:100%;padding:9px;background:rgba(46,126,237,0.1);border:1px dashed rgba(46,126,237,0.35);color:var(--accent2);font-size:12px;font-weight:500;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;margin-top:6px}
+.btn-add:hover{background:rgba(46,126,237,0.2)}
+.skill-chip-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.skill-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(46,126,237,0.15);border:1px solid rgba(46,126,237,0.3);color:var(--accent2);font-size:11px;padding:3px 9px;border-radius:20px;font-family:'DM Mono',monospace}
+.skill-chip button{background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:13px;padding:0;line-height:1;display:flex;align-items:center}
+.skill-chip button:hover{color:#f87171}
+.skill-input-row{display:flex;gap:6px;margin-top:8px}
+.skill-input-row .cp-input{flex:1}
+.skill-input-row .btn-mini{background:var(--accent);border:none;color:#fff;padding:8px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.progress-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.progress-row .cp-input{flex:1}
+.progress-row input[type=range]{flex:1.2;accent-color:var(--accent2)}
+.progress-row .pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);min-width:32px;text-align:right}
+.cp-toggle{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.toggle-label{font-size:12px;color:rgba(255,255,255,0.7)}
+.toggle{position:relative;display:inline-block;width:36px;height:20px}
+.toggle input{opacity:0;width:0;height:0}
+.slider-tog{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,0.15);border-radius:20px;transition:.2s}
+.slider-tog:before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked+.slider-tog{background:var(--accent)}
+input:checked+.slider-tog:before{transform:translateX(16px)}
+.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.color-opt{width:28px;height:28px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:all .15s}
+.color-opt.selected,.color-opt:hover{border-color:#fff;transform:scale(1.1)}
+.cp-badge-live{background:rgba(5,150,105,0.2);border:1px solid rgba(5,150,105,0.4);color:#34d399;font-size:10px;padding:3px 8px;border-radius:20px;font-family:'DM Mono',monospace}
+
+/* ─── RESUME CARD ─────────────────────────────────────── */
+.resume-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}
+
+/* ─── RESUME HEADER ───────────────────────────────────── */
+.rh{padding:40px 44px 32px;position:relative;overflow:hidden;background:var(--r-header-bg, linear-gradient(135deg, #0a1628 0%, #0f2744 55%, #1a4b8c 100%))}
+.rh-bg-circles{position:absolute;inset:0;pointer-events:none}
+.rh-circle1{position:absolute;top:-80px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(46,126,237,0.08)}
+.rh-circle2{position:absolute;bottom:-100px;left:20%;width:360px;height:360px;border-radius:50%;background:rgba(14,165,201,0.05)}
+.rh-circle3{position:absolute;top:20px;left:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.03)}
+.rh-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.rh-name{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:6px}
+.rh-role{font-size:14px;color:rgba(255,255,255,0.6);font-weight:300;letter-spacing:0.3px;margin-bottom:20px}
+.rh-avail{display:inline-flex;align-items:center;gap:7px;background:rgba(5,150,105,0.15);border:1px solid rgba(5,150,105,0.35);padding:7px 16px;border-radius:20px;font-size:12px;color:#6ee7b7;font-weight:500}
+.rh-avail .pulse{width:7px;height:7px;background:#10b981;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.rh-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px;position:relative;z-index:1}
+.rh-badge{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:5px 13px;border-radius:20px;font-size:11.5px;color:rgba(255,255,255,0.88);font-family:'DM Mono',monospace;transition:all .2s}
+.rh-badge:hover{background:rgba(255,255,255,0.15)}
+.rh-contacts{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:rgba(255,255,255,0.65);position:relative;z-index:1}
+.rh-contacts a{color:rgba(255,255,255,0.85);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.25);transition:color .15s}
+.rh-contacts a:hover{color:#fff}
+.rh-contacts span{display:flex;align-items:center;gap:5px}
+
+/* ─── RESUME BODY ─────────────────────────────────────── */
+.rb{display:grid;grid-template-columns:1fr 260px}
+.rb-main{padding:30px 36px;border-right:1px solid var(--border)}
+.rb-side{padding:26px 22px;background:#f8faff}
+
+/* ─── SECTIONS ────────────────────────────────────────── */
+.sec{margin-bottom:28px}
+.sec-title{font-size:10.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.summary-p{font-size:13.5px;color:#374151;line-height:1.8}
+.job-entry{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border);animation:fadeIn .4s ease}
+.job-entry:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.je-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
+.je-title{font-size:15px;font-weight:600;color:var(--navy2)}
+.je-period{font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;background:var(--tag-bg);padding:3px 9px;border-radius:6px;white-space:nowrap;border:1px solid #dbeafe}
+.je-company{font-size:13px;font-weight:500;color:var(--accent);margin-bottom:3px}
+.je-loc{font-size:11px;color:var(--text3);margin-bottom:10px}
+.je-current{display:inline-flex;align-items:center;gap:4px;background:#fff7ed;border:1px solid #fed7aa;border-radius:5px;padding:2px 7px;font-size:10px;color:#c2410c;font-weight:600;margin-left:8px}
+.je-current::before{content:'●';font-size:7px}
+.bullets{list-style:none;padding:0}
+.bullets li{font-size:13px;color:#374151;padding:3px 0 3px 16px;position:relative;line-height:1.65}
+.bullets li::before{content:'›';position:absolute;left:0;color:var(--accent);font-size:17px;line-height:1.35}
+.impact{display:inline-block;background:var(--green-bg);color:var(--green);font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:4px;vertical-align:middle}
+
+/* ─── SIDEBAR ─────────────────────────────────────────── */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.stat-num{font-size:22px;font-weight:700;color:var(--navy2);font-family:'Syne',sans-serif}
+.stat-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;margin-top:1px}
+.side-sec-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.skill-group{margin-bottom:14px}
+.sg-label{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.sg-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sg-tag{background:var(--tag-bg);color:var(--tag-text);font-size:11px;padding:3px 9px;border-radius:6px;font-family:'DM Mono',monospace;font-weight:500;border:1px solid #dbeafe;cursor:default;transition:all .15s}
+.sg-tag:hover{background:#dbeafe;transform:translateY(-1px)}
+.sg-tag.hot{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.sg-tag.db{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+.prog-wrap{margin-bottom:18px}
+.prog-item{margin-bottom:9px}
+.prog-row{display:flex;justify-content:space-between;font-size:11.5px;color:#374151;margin-bottom:3px}
+.prog-bar{height:4px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--accent));transition:width .8s ease}
+.edu-card{background:linear-gradient(135deg,#eff6ff,#e0f2fe);border-radius:9px;padding:14px;border-left:3px solid var(--accent);margin-bottom:20px}
+.edu-deg{font-size:13px;font-weight:600;color:var(--navy2);margin-bottom:2px}
+.edu-uni{font-size:12px;color:var(--text2);margin-bottom:4px}
+.edu-yr{font-size:11px;font-family:'DM Mono',monospace;color:var(--accent)}
+.open-card{background:linear-gradient(135deg,var(--navy2),#1a4b8c);border-radius:9px;padding:14px;margin-top:16px}
+.open-title{font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:9px}
+.open-item{font-size:12px;color:rgba(255,255,255,0.82);padding:3px 0;display:flex;align-items:center;gap:7px}
+.open-item::before{content:'✓';color:#34d399;font-size:10px;flex-shrink:0}
+.kw-section{background:#f8faff;border:1px solid #dbeafe;border-radius:10px;padding:14px}
+.kw-title{font-size:10px;font-weight:700;color:#1e40af;margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:4px}
+.kw{font-size:10px;padding:2px 7px;background:#eff6ff;color:#1d4ed8;border-radius:4px;font-family:'DM Mono',monospace;border:1px solid #bfdbfe}
+
+/* ─── PRINT ───────────────────────────────────────────── */
+@media print{
+  @page{size:A4;margin:0}
+  .topbar,.config-panel,.no-print,.admin-lock-overlay{display:none!important}
+  .page{padding-top:0;display:block}
+  .resume-area{padding:0;max-width:100%;margin:0}
+  .resume-card{border:none;border-radius:0;box-shadow:none;page-break-inside:avoid}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* Compact header */
+  .rh{padding:18px 28px 14px}
+  .rh-name{font-size:26px}
+  .rh-role{font-size:11px;margin-bottom:10px}
+  .rh-badges{margin-bottom:10px;gap:4px}
+  .rh-badge{font-size:9.5px;padding:3px 8px}
+  .rh-contacts{gap:10px;font-size:10px}
+  .rh-avail{font-size:10px;padding:4px 10px}
+  /* Compact body */
+  .rb{grid-template-columns:1fr 220px}
+  .rb-main{padding:14px 20px;border-right:1px solid #e2e8f0}
+  .rb-side{padding:14px 14px}
+  /* Compact sections */
+  .sec{margin-bottom:12px}
+  .sec-title{font-size:9px;margin-bottom:7px;padding-bottom:5px}
+  .summary-p{font-size:11px;line-height:1.55}
+  /* Compact jobs */
+  .job-entry{margin-bottom:10px;padding-bottom:10px}
+  .je-title{font-size:12px}
+  .je-company{font-size:11px}
+  .je-loc{font-size:9.5px;margin-bottom:6px}
+  .je-period{font-size:9.5px;padding:2px 6px}
+  .bullets li{font-size:11px;padding:1px 0 1px 14px;line-height:1.45}
+  /* Compact sidebar */
+  .stat-grid{gap:5px;margin-bottom:12px}
+  .stat-card{padding:7px}
+  .stat-num{font-size:16px}
+  .stat-lbl{font-size:9px}
+  .side-sec-title{font-size:9px;margin-bottom:7px;padding-bottom:4px}
+  .skill-group{margin-bottom:8px}
+  .sg-label{font-size:9px;margin-bottom:4px}
+  .sg-tag{font-size:9.5px;padding:2px 6px}
+  .prog-item{margin-bottom:5px}
+  .prog-row{font-size:10px}
+  .edu-card{padding:9px;margin-bottom:12px}
+  .edu-deg{font-size:11px}
+  .edu-uni{font-size:10px}
+  .edu-yr{font-size:10px}
+  .open-card{padding:10px;margin-top:10px}
+  .open-item{font-size:10.5px;padding:2px 0}
+  /* ATS section compact */
+  .kw-section{padding:8px}
+  .kw{font-size:9px;padding:1px 5px}
+  /* Animations off for print */
+  *{animation:none!important;transition:none!important}
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:1100px){.config-panel{width:320px}.rb{grid-template-columns:1fr 230px}}
+@media(max-width:850px){
+  .rb{grid-template-columns:1fr}.rb-side{border-top:1px solid var(--border)}
+  .rh-name{font-size:28px}.rh{padding:28px 24px 24px}
+  .rb-main{padding:22px 20px}.resume-area{padding:16px}
+}
+@media(max-width:640px){
+  .config-panel{width:100%;position:fixed;top:58px;left:0;right:0;bottom:0;height:calc(100vh - 58px);z-index:900}
+  .je-top{flex-direction:column;gap:6px}.je-period{align-self:flex-start}
+  .rh-contacts{gap:10px;font-size:11px}
+  .topbar{padding:0 16px}
+}
+
+/* ─── TOAST ───────────────────────────────────────────── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--navy2);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;box-shadow:var(--shadow-lg);z-index:9999;transform:translateY(20px);opacity:0;transition:all .3s ease;border:1px solid rgba(255,255,255,0.12);pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─── MOBILE TOGGLE ───────────────────────────────────── */
+.panel-toggle{display:flex;align-items:center;gap:6px}
+
+/* ─── ADMIN LOCK ──────────────────────────────────────── */
+.admin-lock-overlay{position:fixed;inset:0;z-index:9998;background:rgba(10,22,40,0.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.admin-lock-box{background:var(--navy2);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:36px 40px;width:360px;max-width:90vw;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.5)}
+.admin-lock-icon{font-size:42px;margin-bottom:14px}
+.admin-lock-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px}
+.admin-lock-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:24px}
+.admin-lock-box .cp-input{margin-bottom:12px;text-align:center;letter-spacing:2px;font-size:15px}
+.admin-lock-box .cp-input::placeholder{letter-spacing:normal;font-size:13px}
+.admin-lock-btn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;margin-bottom:8px}
+.admin-lock-btn:hover{background:#1d6bde}
+.admin-lock-err{font-size:12px;color:#f87171;min-height:18px;margin-top:4px}
+.admin-lock-hint{font-size:11px;color:rgba(255,255,255,0.25);margin-top:14px}
+.admin-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(5,150,105,0.18);border:1px solid rgba(5,150,105,0.4);color:#34d399;font-size:11px;padding:4px 10px;border-radius:20px;font-family:'DM Mono',monospace;cursor:pointer}
+.admin-badge:hover{background:rgba(5,150,105,0.3)}
+.admin-lock-out-btn{background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.3);color:#f87171;font-size:11px;padding:5px 12px;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:6px}
+.admin-lock-out-btn:hover{background:rgba(220,38,38,0.25)}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topbar">
+  <div class="topbar-brand">fi<span>.</span>resume</div>
+  <div class="topbar-actions">
+    <div id="config-btn-wrap" style="display:none">
+      <button class="btn btn-ghost" onclick="togglePanel()" id="panel-btn">⚙ Config</button>
+    </div>
+    <button class="btn btn-accent" onclick="saveConfig()" id="save-btn" style="display:none">💾 Save</button>
+    <button class="btn btn-print" onclick="window.print()">⬇ Download PDF</button>
+    <span class="admin-badge no-print" id="admin-badge" style="display:none">🔒 Admin <button class="admin-lock-out-btn" onclick="adminLogout()">Logout</button></span>
+    <button class="btn btn-ghost no-print" id="admin-login-btn" onclick="showAdminLock()" style="font-size:12px">🔑 Admin</button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- CONFIG PANEL -->
+  <aside class="config-panel" id="config-panel">
+    <div class="cp-header">
+      <div class="cp-title"><span class="ico">⚙</span> Resume Config <span class="cp-badge-live">LIVE</span></div>
+    </div>
+    <div class="cp-tabs">
+      <button class="cp-tab active" onclick="switchTab('basics',this)">Basics</button>
+      <button class="cp-tab" onclick="switchTab('experience',this)">Experience</button>
+      <button class="cp-tab" onclick="switchTab('skills',this)">Skills</button>
+      <button class="cp-tab" onclick="switchTab('theme',this)">Theme</button>
+    </div>
+
+    <!-- BASICS TAB -->
+    <div id="tab-basics">
+      <div class="cp-section">
+        <div class="cp-section-title">Personal Info</div>
+        <div class="cp-field"><label class="cp-label">Full Name</label><input class="cp-input" id="cfg-name" oninput="liveUpdate()" placeholder="Your Name"/></div>
+        <div class="cp-field"><label class="cp-label">Professional Title / Tagline</label><input class="cp-input" id="cfg-title" oninput="liveUpdate()" placeholder="e.g. Backend Engineer · .NET · C#"/></div>
+        <div class="cp-field"><label class="cp-label">Availability Status</label>
+          <select class="cp-select" id="cfg-avail" onchange="liveUpdate()">
+            <option value="Open to Work">Open to Work</option>
+            <option value="Available for Freelance">Available for Freelance</option>
+            <option value="Actively Looking">Actively Looking</option>
+            <option value="Not Available">Not Available</option>
+          </select>
+        </div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Contact Details</div>
+        <div class="cp-field"><label class="cp-label">Location</label><input class="cp-input" id="cfg-location" oninput="liveUpdate()" placeholder="City, State PIN"/></div>
+        <div class="cp-field"><label class="cp-label">Phone</label><input class="cp-input" id="cfg-phone" oninput="liveUpdate()" placeholder="+91 XXXXXXXXXX"/></div>
+        <div class="cp-field"><label class="cp-label">Email</label><input class="cp-input" id="cfg-email" oninput="liveUpdate()" placeholder="you@email.com"/></div>
+        <div class="cp-field"><label class="cp-label">LinkedIn URL</label><input class="cp-input" id="cfg-linkedin" oninput="liveUpdate()" placeholder="linkedin.com/in/..."/></div>
+        <div class="cp-field"><label class="cp-label">GitHub URL (optional)</label><input class="cp-input" id="cfg-github" oninput="liveUpdate()" placeholder="github.com/..."/></div>
+        <div class="cp-field"><label class="cp-label">Portfolio URL (optional)</label><input class="cp-input" id="cfg-portfolio" oninput="liveUpdate()" placeholder="yoursite.com"/></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Professional Summary</div>
+        <div class="cp-field"><textarea class="cp-textarea" id="cfg-summary" oninput="liveUpdate()" rows="6" placeholder="Write your professional summary..."></textarea></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Header Badges (Tech Stack)</div>
+        <div class="skill-chip-wrap" id="badge-chips"></div>
+        <div class="skill-input-row">
+          <input class="cp-input" id="badge-input" placeholder="e.g. C# · .NET" onkeydown="if(event.key==='Enter')addBadge()"/>
+          <button class="btn-mini" onclick="addBadge()">+ Add</button>
+        </div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Stats / Highlights</div>
+        <div class="cp-row">
+          <div class="cp-field"><label class="cp-label">Stat 1 Value</label><input class="cp-input" id="cfg-s1v" oninput="liveUpdate()" placeholder="1+"/></div>
+          <div class="cp-field"><label class="cp-label">Stat 1 Label</label><input class="cp-input" id="cfg-s1l" oninput="liveUpdate()" placeholder="Years Exp."/></div>
+        </div>
+        <div class="cp-row">
+          <div class="cp-field"><label class="cp-label">Stat 2 Value</label><input class="cp-input" id="cfg-s2v" oninput="liveUpdate()" placeholder="3"/></div>
+          <div class="cp-field"><label class="cp-label">Stat 2 Label</label><input class="cp-input" id="cfg-s2l" oninput="liveUpdate()" placeholder="Roles Held"/></div>
+        </div>
+        <div class="cp-row">
+          <div class="cp-field"><label class="cp-label">Stat 3 Value</label><input class="cp-input" id="cfg-s3v" oninput="liveUpdate()" placeholder="30%"/></div>
+          <div class="cp-field"><label class="cp-label">Stat 3 Label</label><input class="cp-input" id="cfg-s3l" oninput="liveUpdate()" placeholder="DB Perf ↑"/></div>
+        </div>
+        <div class="cp-row">
+          <div class="cp-field"><label class="cp-label">Stat 4 Value</label><input class="cp-input" id="cfg-s4v" oninput="liveUpdate()" placeholder="B.Tech"/></div>
+          <div class="cp-field"><label class="cp-label">Stat 4 Label</label><input class="cp-input" id="cfg-s4l" oninput="liveUpdate()" placeholder="Degree"/></div>
+        </div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Education</div>
+        <div class="cp-field"><label class="cp-label">Degree</label><input class="cp-input" id="cfg-edeg" oninput="liveUpdate()" placeholder="B.Tech in Information Technology"/></div>
+        <div class="cp-field"><label class="cp-label">University</label><input class="cp-input" id="cfg-euni" oninput="liveUpdate()" placeholder="University Name"/></div>
+        <div class="cp-row">
+          <div class="cp-field"><label class="cp-label">Start Year</label><input class="cp-input" id="cfg-estart" oninput="liveUpdate()" placeholder="2021"/></div>
+          <div class="cp-field"><label class="cp-label">End Year</label><input class="cp-input" id="cfg-eend" oninput="liveUpdate()" placeholder="2025"/></div>
+        </div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Open To (What you're looking for)</div>
+        <div class="skill-chip-wrap" id="opento-chips"></div>
+        <div class="skill-input-row">
+          <input class="cp-input" id="opento-input" placeholder="e.g. Remote .NET roles" onkeydown="if(event.key==='Enter')addOpenTo()"/>
+          <button class="btn-mini" onclick="addOpenTo()">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE TAB -->
+    <div id="tab-experience" style="display:none">
+      <div class="cp-section">
+        <div class="cp-section-title">Work Experience</div>
+        <div id="job-cards-container"></div>
+        <button class="btn-add" onclick="addJob()">+ Add New Job</button>
+      </div>
+    </div>
+
+    <!-- SKILLS TAB -->
+    <div id="tab-skills" style="display:none">
+      <div class="cp-section">
+        <div class="cp-section-title">Skill Proficiency (for progress bars)</div>
+        <div id="skill-prog-container"></div>
+        <button class="btn-add" onclick="addSkillProg()">+ Add Skill</button>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Skill Tags — Languages</div>
+        <div class="skill-chip-wrap" id="chips-lang"></div>
+        <div class="skill-input-row"><input class="cp-input" id="inp-lang" placeholder="e.g. C#" onkeydown="if(event.key==='Enter')addSkillTag('lang')"/><button class="btn-mini" onclick="addSkillTag('lang')">+</button></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Skill Tags — Frameworks</div>
+        <div class="skill-chip-wrap" id="chips-fw"></div>
+        <div class="skill-input-row"><input class="cp-input" id="inp-fw" placeholder="e.g. .NET Framework" onkeydown="if(event.key==='Enter')addSkillTag('fw')"/><button class="btn-mini" onclick="addSkillTag('fw')">+</button></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Skill Tags — Database</div>
+        <div class="skill-chip-wrap" id="chips-db"></div>
+        <div class="skill-input-row"><input class="cp-input" id="inp-db" placeholder="e.g. SQL Server" onkeydown="if(event.key==='Enter')addSkillTag('db')"/><button class="btn-mini" onclick="addSkillTag('db')">+</button></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Skill Tags — Tools & Practices</div>
+        <div class="skill-chip-wrap" id="chips-tools"></div>
+        <div class="skill-input-row"><input class="cp-input" id="inp-tools" placeholder="e.g. Git" onkeydown="if(event.key==='Enter')addSkillTag('tools')"/><button class="btn-mini" onclick="addSkillTag('tools')">+</button></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">ATS Keywords</div>
+        <div class="skill-chip-wrap" id="chips-ats"></div>
+        <div class="skill-input-row"><input class="cp-input" id="inp-ats" placeholder="e.g. MVVM Architecture" onkeydown="if(event.key==='Enter')addSkillTag('ats')"/><button class="btn-mini" onclick="addSkillTag('ats')">+</button></div>
+      </div>
+    </div>
+
+    <!-- THEME TAB -->
+    <div id="tab-theme" style="display:none">
+      <div class="cp-section">
+        <div class="cp-section-title">Accent Color</div>
+        <div class="color-row" id="color-swatches">
+          <div class="color-opt selected" style="background:#2e7eed" data-color="#2e7eed" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#7c3aed" data-color="#7c3aed" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#059669" data-color="#059669" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#dc2626" data-color="#dc2626" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#d97706" data-color="#d97706" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#0891b2" data-color="#0891b2" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#be185d" data-color="#be185d" onclick="setAccent(this)"></div>
+          <div class="color-opt" style="background:#334155" data-color="#334155" onclick="setAccent(this)"></div>
+        </div>
+        <div class="cp-field" style="margin-top:12px"><label class="cp-label">Custom Hex Color</label>
+          <input class="cp-input" id="cfg-custom-color" placeholder="#2e7eed" oninput="applyCustomColor(this.value)"/>
+        </div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Visibility Toggles</div>
+        <div class="cp-toggle"><span class="toggle-label">Show Proficiency Bars</span><label class="toggle"><input type="checkbox" id="tog-prog" checked onchange="liveUpdate()"/><span class="slider-tog"></span></label></div>
+        <div class="cp-toggle"><span class="toggle-label">Show Stats Panel</span><label class="toggle"><input type="checkbox" id="tog-stats" checked onchange="liveUpdate()"/><span class="slider-tog"></span></label></div>
+        <div class="cp-toggle"><span class="toggle-label">Show ATS Keywords Section</span><label class="toggle"><input type="checkbox" id="tog-ats" checked onchange="liveUpdate()"/><span class="slider-tog"></span></label></div>
+        <div class="cp-toggle"><span class="toggle-label">Show Open To Section</span><label class="toggle"><input type="checkbox" id="tog-opento" checked onchange="liveUpdate()"/><span class="slider-tog"></span></label></div>
+        <div class="cp-toggle"><span class="toggle-label">Show Current Job Badge</span><label class="toggle"><input type="checkbox" id="tog-current" checked onchange="liveUpdate()"/><span class="slider-tog"></span></label></div>
+      </div>
+      <div class="cp-section">
+        <div class="cp-section-title">Import / Export Config</div>
+        <button class="btn-add" onclick="exportConfig()">⬇ Export config.json</button>
+        <button class="btn-add" style="margin-top:6px" onclick="document.getElementById('import-file').click()">⬆ Import config.json</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importConfig(event)"/>
+        <button class="btn-add" style="margin-top:6px;background:rgba(220,38,38,0.1);border-color:rgba(220,38,38,0.3);color:#f87171" onclick="if(confirm('Reset all to defaults?'))loadDefaults()">↺ Reset to Defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESUME PREVIEW -->
+  <main class="resume-area" id="resume-area">
+    <div class="resume-card" id="resume-output">
+      <!-- Rendered by JS -->
+    </div>
+  </main>
+</div>
+
+<!-- ADMIN LOCK OVERLAY -->
+<div class="admin-lock-overlay" id="admin-lock-overlay" style="display:none">
+  <div class="admin-lock-box">
+    <div class="admin-lock-icon">🔐</div>
+    <div class="admin-lock-title">Admin Access</div>
+    <div class="admin-lock-sub">Enter the admin password to configure this resume</div>
+    <input class="cp-input" type="password" id="admin-pwd-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')verifyAdmin()"/>
+    <button class="admin-lock-btn" onclick="verifyAdmin()">Unlock Config Panel</button>
+    <div class="admin-lock-err" id="admin-lock-err"></div>
+    <div class="admin-lock-hint">Contact the site owner for access credentials</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── ADMIN AUTH ───────────────────────────────────────────
+const ADMIN_PASSWORD = 'admin@123'; // ← Change this password
+
+function isAdminLoggedIn(){
+  return sessionStorage.getItem('fi-admin-auth') === 'true';
+}
+
+function showAdminLock(){
+  document.getElementById('admin-lock-overlay').style.display='flex';
+  setTimeout(()=>document.getElementById('admin-pwd-input').focus(),100);
+}
+
+function verifyAdmin(){
+  const pwd = document.getElementById('admin-pwd-input').value;
+  if(pwd === ADMIN_PASSWORD){
+    sessionStorage.setItem('fi-admin-auth','true');
+    document.getElementById('admin-lock-overlay').style.display='none';
+    document.getElementById('admin-pwd-input').value='';
+    document.getElementById('admin-lock-err').textContent='';
+    applyAdminUI(true);
+    showToast('✓ Admin access granted');
+  } else {
+    document.getElementById('admin-lock-err').textContent='✗ Incorrect password. Please try again.';
+    document.getElementById('admin-pwd-input').value='';
+    document.getElementById('admin-pwd-input').focus();
+  }
+}
+
+function adminLogout(){
+  sessionStorage.removeItem('fi-admin-auth');
+  applyAdminUI(false);
+  // Hide config panel
+  const panel = document.getElementById('config-panel');
+  panel.classList.add('hidden');
+  panelOpen = false;
+  showToast('Logged out of admin mode');
+}
+
+function applyAdminUI(isAdmin){
+  document.getElementById('config-btn-wrap').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('save-btn').style.display = isAdmin ? 'inline-flex' : 'none';
+  document.getElementById('admin-badge').style.display = isAdmin ? 'inline-flex' : 'none';
+  document.getElementById('admin-login-btn').style.display = isAdmin ? 'none' : 'inline-flex';
+}
+
+// ─── DEFAULT DATA ──────────────────────────────────────
+const DEFAULTS = {
+  name:"Fazle Imam",
+  title:"Associate Software Engineer  ·  C# & .NET Developer  ·  WPF  ·  SQL Server  ·  Backend Engineering",
+  avail:"Open to Work",
+  location:"Aligarh, Uttar Pradesh 202002",
+  phone:"+91 8292848948",
+  email:"fazleimam07860@gmail.com",
+  linkedin:"https://www.linkedin.com/in/fazle-imam",
+  github:"",
+  portfolio:"",
+  summary:"Motivated Associate Software Engineer with 1+ year of experience designing and delivering enterprise-grade desktop applications using C#, .NET Framework, and WPF. Proficient in SQL Server database architecture, T-SQL optimization, and backend development following SOLID principles and MVVM design patterns. Demonstrated ability to contribute across the full SDLC — from requirements gathering and architecture design to production deployment — within Agile/Scrum environments. Actively pursuing growth in REST API development and cloud-integrated backend systems.",
+  badges:[".NET Framework","C# Developer","WPF Desktop Apps","SQL Server / T-SQL","Backend Engineer","Git & Version Control"],
+  stats:[{v:"1+",l:"Years Exp."},{v:"3",l:"Roles Held"},{v:"30%",l:"DB Perf ↑"},{v:"B.Tech",l:"Degree"}],
+  edeg:"B.Tech in Information Technology",
+  euni:"Dr. A.P.J. Abdul Kalam Technical University",
+  estart:"2021",eend:"2025",
+  openTo:["Backend .NET Developer roles","Desktop App Engineer positions","SQL / Database Developer roles","Full-time or hybrid work","Pan-India / Remote positions"],
+  jobs:[
+    {title:"Associate Software Engineer",company:"Softential Solutions LLP",period:"January 2026 – Present",location:"Aligarh, UP",current:true,bullets:[
+      "Architect and deliver enterprise-grade WPF desktop applications in C# using .NET Framework, applying MVVM pattern and data-binding for scalable, testable UI logic.",
+      "Design normalized SQL Server database schemas and author optimized T-SQL stored procedures — reducing query execution time by up to 30% through indexing and execution plan analysis.",
+      "Implement backend business logic using Repository Pattern and Dependency Injection, enhancing code reusability and maintainability across enterprise modules.",
+      "Enforce Git branching strategies (GitFlow), conduct peer code reviews, and maintain technical documentation ensuring consistent release cycles.",
+      "Collaborate cross-functionally in Agile sprints to translate business requirements into well-scoped technical features delivered on schedule."
+    ]},
+    {title:"Associate Software Consultant",company:"Softential Solutions LLP",period:"October 2025 – Present",location:"Aligarh, UP",current:true,bullets:[
+      "Advise on .NET application architecture for client projects — recommending layered architecture, DAL abstraction, and SSMS-driven data reporting modules.",
+      "Conduct database audits on legacy SQL Server systems, proposing indexing strategies and query refactoring delivering measurable performance improvements.",
+      "Facilitate technical requirements workshops bridging development teams and business stakeholders — translating constraints into sprint-ready deliverables."
+    ]},
+    {title:"Software Engineer Intern",company:"Softential Solutions LLP",period:"May 2025 – July 2025",location:"Aligarh, UP",current:false,bullets:[
+      "Developed and unit-tested WPF UI modules in C# — implementing custom data templates, value converters, and event-driven interactions following MVVM architecture.",
+      "Wrote optimized T-SQL queries and database migration scripts in SSMS, gaining expertise in joins, subqueries, CTEs, schema normalization, and performance tuning.",
+      "Contributed to Git-managed repositories using feature branching, pull requests, and code reviews — participating in Agile sprint ceremonies.",
+      "Completed end-to-end SDLC exposure from user story analysis through testing and production handoff."
+    ]}
+  ],
+  skillProgs:[
+    {name:"C# / .NET",pct:90},
+    {name:"WPF / MVVM",pct:85},
+    {name:"SQL Server / T-SQL",pct:82},
+    {name:"Git / Version Control",pct:78},
+    {name:"Agile / Scrum",pct:75}
+  ],
+  skillLang:["C#","T-SQL","LINQ","XML/JSON"],
+  skillFw:[".NET Framework","WPF","MVVM","Entity Framework","ASP.NET","REST API"],
+  skillDb:["SQL Server","SSMS","Stored Procedures","Indexing","Normalization","Execution Plans"],
+  skillTools:["Git","GitFlow","Visual Studio","Agile","Scrum","SOLID","OOP","CI/CD"],
+  atsKeywords:["Backend Development",".NET Developer","C# Engineer","Desktop Application Dev","WPF Developer","SQL Server Developer","Database Design","Query Optimization","Stored Procedures","MVVM Architecture","SOLID Principles","OOP","Design Patterns","Dependency Injection","Repository Pattern","Agile","Scrum","SDLC","Git","GitFlow","Code Review","Unit Testing","TDD","CI/CD","Enterprise Software"],
+  accentColor:"#2e7eed",
+  showProg:true,showStats:true,showAts:true,showOpento:true,showCurrent:true
+};
+
+let cfg = JSON.parse(JSON.stringify(DEFAULTS));
+
+// ─── PANEL TOGGLE ──────────────────────────────────────
+let panelOpen = true;
+function togglePanel(){
+  panelOpen = !panelOpen;
+  const panel = document.getElementById('config-panel');
+  const btn = document.getElementById('panel-btn');
+  if(panelOpen){panel.classList.remove('hidden');btn.textContent='⚙ Config';}
+  else{panel.classList.add('hidden');btn.textContent='⚙ Config ▸';}
+}
+
+// ─── TABS ──────────────────────────────────────────────
+function switchTab(name, el){
+  ['basics','experience','skills','theme'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display= t===name?'block':'none';
+  });
+  document.querySelectorAll('.cp-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── POPULATE FORM FROM cfg ───────────────────────────
+function populateForm(){
+  const s = (id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';};
+  s('cfg-name',cfg.name);s('cfg-title',cfg.title);s('cfg-summary',cfg.summary);
+  s('cfg-location',cfg.location);s('cfg-phone',cfg.phone);s('cfg-email',cfg.email);
+  s('cfg-linkedin',cfg.linkedin);s('cfg-github',cfg.github);s('cfg-portfolio',cfg.portfolio);
+  s('cfg-avail',cfg.avail);
+  s('cfg-edeg',cfg.edeg);s('cfg-euni',cfg.euni);s('cfg-estart',cfg.estart);s('cfg-eend',cfg.eend);
+  if(cfg.stats&&cfg.stats.length>=4){
+    s('cfg-s1v',cfg.stats[0].v);s('cfg-s1l',cfg.stats[0].l);
+    s('cfg-s2v',cfg.stats[1].v);s('cfg-s2l',cfg.stats[1].l);
+    s('cfg-s3v',cfg.stats[2].v);s('cfg-s3l',cfg.stats[2].l);
+    s('cfg-s4v',cfg.stats[3].v);s('cfg-s4l',cfg.stats[3].l);
+  }
+  document.getElementById('tog-prog').checked=cfg.showProg!==false;
+  document.getElementById('tog-stats').checked=cfg.showStats!==false;
+  document.getElementById('tog-ats').checked=cfg.showAts!==false;
+  document.getElementById('tog-opento').checked=cfg.showOpento!==false;
+  document.getElementById('tog-current').checked=cfg.showCurrent!==false;
+  renderBadgeChips();renderOpenToChips();
+  renderJobCards();renderSkillProgs();
+  renderSkillChips('lang','chips-lang',cfg.skillLang||[]);
+  renderSkillChips('fw','chips-fw',cfg.skillFw||[]);
+  renderSkillChips('db','chips-db',cfg.skillDb||[]);
+  renderSkillChips('tools','chips-tools',cfg.skillTools||[]);
+  renderSkillChips('ats','chips-ats',cfg.atsKeywords||[]);
+  setAccentCSS(cfg.accentColor||'#2e7eed');
+  const swatch=document.querySelector(`[data-color="${cfg.accentColor}"]`);
+  document.querySelectorAll('.color-opt').forEach(x=>x.classList.remove('selected'));
+  if(swatch)swatch.classList.add('selected');
+}
+
+// ─── COLLECT FROM FORM ────────────────────────────────
+function collectForm(){
+  const g=(id)=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+  cfg.name=g('cfg-name');cfg.title=g('cfg-title');cfg.summary=g('cfg-summary');
+  cfg.location=g('cfg-location');cfg.phone=g('cfg-phone');cfg.email=g('cfg-email');
+  cfg.linkedin=g('cfg-linkedin');cfg.github=g('cfg-github');cfg.portfolio=g('cfg-portfolio');
+  cfg.avail=g('cfg-avail');
+  cfg.edeg=g('cfg-edeg');cfg.euni=g('cfg-euni');cfg.estart=g('cfg-estart');cfg.eend=g('cfg-eend');
+  cfg.stats=[
+    {v:g('cfg-s1v'),l:g('cfg-s1l')},{v:g('cfg-s2v'),l:g('cfg-s2l')},
+    {v:g('cfg-s3v'),l:g('cfg-s3l')},{v:g('cfg-s4v'),l:g('cfg-s4l')}
+  ];
+  cfg.showProg=document.getElementById('tog-prog').checked;
+  cfg.showStats=document.getElementById('tog-stats').checked;
+  cfg.showAts=document.getElementById('tog-ats').checked;
+  cfg.showOpento=document.getElementById('tog-opento').checked;
+  cfg.showCurrent=document.getElementById('tog-current').checked;
+}
+
+// ─── LIVE UPDATE ──────────────────────────────────────
+function liveUpdate(){collectForm();renderResume();}
+
+// ─── BADGE CHIPS ──────────────────────────────────────
+function renderBadgeChips(){
+  const el=document.getElementById('badge-chips');
+  el.innerHTML=(cfg.badges||[]).map((b,i)=>`<span class="skill-chip">${e(b)}<button onclick="removeBadge(${i})" title="Remove">×</button></span>`).join('');
+}
+function addBadge(){
+  const inp=document.getElementById('badge-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  cfg.badges.push(val);inp.value='';renderBadgeChips();renderResume();
+}
+function removeBadge(i){cfg.badges.splice(i,1);renderBadgeChips();renderResume();}
+
+// ─── OPEN TO ──────────────────────────────────────────
+function renderOpenToChips(){
+  const el=document.getElementById('opento-chips');
+  el.innerHTML=(cfg.openTo||[]).map((b,i)=>`<span class="skill-chip">${e(b)}<button onclick="removeOpenTo(${i})" title="Remove">×</button></span>`).join('');
+}
+function addOpenTo(){
+  const inp=document.getElementById('opento-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  cfg.openTo=cfg.openTo||[];cfg.openTo.push(val);inp.value='';renderOpenToChips();renderResume();
+}
+function removeOpenTo(i){cfg.openTo.splice(i,1);renderOpenToChips();renderResume();}
+
+// ─── JOB CARDS ────────────────────────────────────────
+function renderJobCards(){
+  const c=document.getElementById('job-cards-container');
+  c.innerHTML=(cfg.jobs||[]).map((job,i)=>`
+    <div class="job-card">
+      <div class="job-card-header">
+        <span class="job-card-num">JOB #${i+1}</span>
+        <button class="job-card-del" onclick="removeJob(${i})">✕ Remove</button>
+      </div>
+      <div class="cp-field"><label class="cp-label">Job Title</label><input class="cp-input" value="${e(job.title)}" oninput="updateJob(${i},'title',this.value)" placeholder="e.g. Software Engineer"/></div>
+      <div class="cp-field"><label class="cp-label">Company</label><input class="cp-input" value="${e(job.company)}" oninput="updateJob(${i},'company',this.value)" placeholder="Company Name"/></div>
+      <div class="cp-row">
+        <div class="cp-field"><label class="cp-label">Period</label><input class="cp-input" value="${e(job.period)}" oninput="updateJob(${i},'period',this.value)" placeholder="Jan 2024 – Present"/></div>
+        <div class="cp-field"><label class="cp-label">Location</label><input class="cp-input" value="${e(job.location||'')}" oninput="updateJob(${i},'location',this.value)" placeholder="City, State"/></div>
+      </div>
+      <div class="cp-toggle">
+        <span class="toggle-label">Mark as Current Role</span>
+        <label class="toggle"><input type="checkbox" ${job.current?'checked':''} onchange="updateJob(${i},'current',this.checked)"/><span class="slider-tog"></span></label>
+      </div>
+      <div class="cp-field"><label class="cp-label">Bullet Points (one per line)</label>
+        <textarea class="cp-textarea" rows="7" oninput="updateJobBullets(${i},this.value)">${(job.bullets||[]).join('\n')}</textarea>
+      </div>
+    </div>`).join('');
+}
+function addJob(){
+  cfg.jobs.push({title:"New Position",company:"Company Name",period:"Month Year – Present",location:"City, State",current:true,bullets:["Describe your role and key achievements here."]});
+  renderJobCards();renderResume();
+}
+function removeJob(i){if(!confirm('Remove this job?'))return;cfg.jobs.splice(i,1);renderJobCards();renderResume();}
+function updateJob(i,field,val){cfg.jobs[i][field]=val;renderResume();}
+function updateJobBullets(i,val){cfg.jobs[i].bullets=val.split('\n').filter(l=>l.trim());renderResume();}
+
+// ─── SKILL PROGRESS ───────────────────────────────────
+function renderSkillProgs(){
+  const c=document.getElementById('skill-prog-container');
+  c.innerHTML=(cfg.skillProgs||[]).map((s,i)=>`
+    <div class="progress-row">
+      <input class="cp-input" style="width:130px" value="${e(s.name)}" oninput="updateSkillProg(${i},'name',this.value)" placeholder="Skill name"/>
+      <input type="range" min="10" max="100" step="5" value="${s.pct}" oninput="updateSkillProg(${i},'pct',+this.value);this.nextElementSibling.textContent=this.value+'%'"/>
+      <span class="pct">${s.pct}%</span>
+      <button class="job-card-del" onclick="removeSkillProg(${i})" style="padding:3px 7px">✕</button>
+    </div>`).join('');
+}
+function addSkillProg(){cfg.skillProgs.push({name:"New Skill",pct:70});renderSkillProgs();renderResume();}
+function removeSkillProg(i){cfg.skillProgs.splice(i,1);renderSkillProgs();renderResume();}
+function updateSkillProg(i,field,val){cfg.skillProgs[i][field]=val;renderResume();}
+
+// ─── SKILL TAG CHIPS ──────────────────────────────────
+const skillKeys={lang:'skillLang',fw:'skillFw',db:'skillDb',tools:'skillTools',ats:'atsKeywords'};
+function renderSkillChips(type,containerId,arr){
+  document.getElementById(containerId).innerHTML=arr.map((t,i)=>`<span class="skill-chip">${e(t)}<button onclick="removeSkillTag('${type}',${i})" title="Remove">×</button></span>`).join('');
+}
+function addSkillTag(type){
+  const inp=document.getElementById('inp-'+type);
+  const val=inp.value.trim();if(!val)return;
+  cfg[skillKeys[type]]=cfg[skillKeys[type]]||[];
+  cfg[skillKeys[type]].push(val);inp.value='';
+  renderSkillChips(type,'chips-'+type,cfg[skillKeys[type]]);renderResume();
+}
+function removeSkillTag(type,i){
+  cfg[skillKeys[type]].splice(i,1);
+  renderSkillChips(type,'chips-'+type,cfg[skillKeys[type]]);renderResume();
+}
+
+// ─── ACCENT COLOR ─────────────────────────────────────
+function setAccent(el){
+  document.querySelectorAll('.color-opt').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  cfg.accentColor=el.dataset.color;
+  setAccentCSS(cfg.accentColor);
+  document.getElementById('cfg-custom-color').value=cfg.accentColor;
+}
+function applyCustomColor(val){
+  if(/^#[0-9a-fA-F]{6}$/.test(val)){cfg.accentColor=val;setAccentCSS(val);}
+}
+function setAccentCSS(color){
+  document.documentElement.style.setProperty('--accent',color);
+  document.documentElement.style.setProperty('--accent2',color);
+}
+
+// ─── IMPORT / EXPORT ──────────────────────────────────
+function saveConfig(){
+  collectForm();
+  localStorage.setItem('fazle-resume-cfg',JSON.stringify(cfg));
+  showToast('✓ Configuration saved to browser storage!');
+}
+function exportConfig(){
+  collectForm();
+  const blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resume-config.json';a.click();
+  showToast('⬇ Config exported as resume-config.json');
+}
+function importConfig(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{cfg=JSON.parse(ev.target.result);populateForm();renderResume();showToast('✓ Config imported successfully!');}
+    catch{showToast('✗ Invalid JSON file');}
+  };
+  reader.readAsText(file);
+}
+function loadDefaults(){cfg=JSON.parse(JSON.stringify(DEFAULTS));populateForm();renderResume();showToast('↺ Reset to defaults');}
+
+// ─── TOAST ────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── HTML ESCAPE ──────────────────────────────────────
+function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ─── RENDER RESUME ────────────────────────────────────
+function renderResume(){
+  const jobs=cfg.jobs||[];
+  const stats=cfg.stats||[{v:'',l:''},{v:'',l:''},{v:'',l:''},{v:'',l:''}];
+  const showStats=document.getElementById('tog-stats').checked;
+  const showProg=document.getElementById('tog-prog').checked;
+  const showAts=document.getElementById('tog-ats').checked;
+  const showOpento=document.getElementById('tog-opento').checked;
+  const showCurrent=document.getElementById('tog-current').checked;
+  const accentColor=cfg.accentColor||'#2e7eed';
+
+  const contactItems=[];
+  if(cfg.location)contactItems.push(`<span>📍 ${e(cfg.location)}</span>`);
+  if(cfg.phone)contactItems.push(`<span>📞 ${e(cfg.phone)}</span>`);
+  if(cfg.email)contactItems.push(`<span>✉ <a href="mailto:${e(cfg.email)}">${e(cfg.email)}</a></span>`);
+  if(cfg.linkedin)contactItems.push(`<span>🔗 <a href="${e(cfg.linkedin)}" target="_blank">${e(cfg.linkedin.replace(/https?:\/\//,''))}</a></span>`);
+  if(cfg.github)contactItems.push(`<span>💻 <a href="${e(cfg.github)}" target="_blank">${e(cfg.github.replace(/https?:\/\//,''))}</a></span>`);
+  if(cfg.portfolio)contactItems.push(`<span>🌐 <a href="${e(cfg.portfolio)}" target="_blank">${e(cfg.portfolio.replace(/https?:\/\//,''))}</a></span>`);
+
+  const jobsHTML=jobs.map(job=>`
+    <div class="job-entry">
+      <div class="je-top">
+        <div><span class="je-title">${e(job.title)}</span>${job.current&&showCurrent?'<span class="je-current">Current</span>':''}</div>
+        <span class="je-period">${e(job.period)}</span>
+      </div>
+      <div class="je-company">${e(job.company)}</div>
+      ${job.location?`<div class="je-loc">📍 ${e(job.location)}</div>`:''}
+      <ul class="bullets">${(job.bullets||[]).map(b=>`<li>${e(b)}</li>`).join('')}</ul>
+    </div>`).join('');
+
+  const statsHTML=showStats?`
+    <div class="stat-grid">
+      ${stats.map(s=>`<div class="stat-card"><div class="stat-num">${e(s.v)}</div><div class="stat-lbl">${e(s.l)}</div></div>`).join('')}
+    </div>`:'';
+
+  const progHTML=showProg?`
+    <div class="sec">
+      <div class="side-sec-title" style="border-bottom-color:var(--accent)">Proficiency</div>
+      <div class="prog-wrap">
+        ${(cfg.skillProgs||[]).map(s=>`
+          <div class="prog-item">
+            <div class="prog-row"><span>${e(s.name)}</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:${accentColor}">${s.pct}%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${s.pct}%"></div></div>
+          </div>`).join('')}
+      </div>
+    </div>`:'';
+
+  const skillTagsHTML=`
+    <div class="sec">
+      <div class="side-sec-title" style="border-bottom-color:var(--accent)">Skills</div>
+      ${cfg.skillLang&&cfg.skillLang.length?`<div class="skill-group"><div class="sg-label">Languages</div><div class="sg-tags">${cfg.skillLang.map(t=>`<span class="sg-tag hot">${e(t)}</span>`).join('')}</div></div>`:''}
+      ${cfg.skillFw&&cfg.skillFw.length?`<div class="skill-group"><div class="sg-label">Frameworks</div><div class="sg-tags">${cfg.skillFw.map(t=>`<span class="sg-tag">${e(t)}</span>`).join('')}</div></div>`:''}
+      ${cfg.skillDb&&cfg.skillDb.length?`<div class="skill-group"><div class="sg-label">Database</div><div class="sg-tags">${cfg.skillDb.map(t=>`<span class="sg-tag db">${e(t)}</span>`).join('')}</div></div>`:''}
+      ${cfg.skillTools&&cfg.skillTools.length?`<div class="skill-group"><div class="sg-label">Tools & Practices</div><div class="sg-tags">${cfg.skillTools.map(t=>`<span class="sg-tag">${e(t)}</span>`).join('')}</div></div>`:''}
+    </div>`;
+
+  const eduHTML=`
+    <div class="sec">
+      <div class="side-sec-title" style="border-bottom-color:var(--accent)">Education</div>
+      <div class="edu-card">
+        <div class="edu-deg">${e(cfg.edeg)}</div>
+        <div class="edu-uni">${e(cfg.euni)}</div>
+        <div class="edu-yr">${e(cfg.estart)} – ${e(cfg.eend)}</div>
+      </div>
+    </div>`;
+
+  const openToHTML=showOpento&&cfg.openTo&&cfg.openTo.length?`
+    <div class="open-card">
+      <div class="open-title">Open To</div>
+      ${cfg.openTo.map(o=>`<div class="open-item">${e(o)}</div>`).join('')}
+    </div>`:'';
+
+  const atsHTML=showAts&&cfg.atsKeywords&&cfg.atsKeywords.length?`
+    <div class="sec">
+      <div class="sec-title" style="color:${accentColor}">ATS Keywords & Core Competencies</div>
+      <div class="kw-section">
+        <div class="kw-title">Indexed Keywords</div>
+        <div class="kw-wrap">${cfg.atsKeywords.map(k=>`<span class="kw">${e(k)}</span>`).join('')}</div>
+      </div>
+    </div>`:'';
+
+  const html=`
+    <div class="rh">
+      <div class="rh-bg-circles"><div class="rh-circle1"></div><div class="rh-circle2"></div><div class="rh-circle3"></div></div>
+      <div class="rh-top">
+        <div>
+          <div class="rh-name">${e(cfg.name)}</div>
+          <div class="rh-role">${e(cfg.title)}</div>
+        </div>
+        <div class="rh-avail"><span class="pulse"></span>${e(cfg.avail)}</div>
+      </div>
+      <div class="rh-badges">${(cfg.badges||[]).map(b=>`<span class="rh-badge">${e(b)}</span>`).join('')}</div>
+      <div class="rh-contacts">${contactItems.join('')}</div>
+    </div>
+    <div class="rb">
+      <div class="rb-main">
+        <div class="sec">
+          <div class="sec-title" style="color:${accentColor}">Professional Summary</div>
+          <p class="summary-p">${e(cfg.summary)}</p>
+        </div>
+        <div class="sec">
+          <div class="sec-title" style="color:${accentColor}">Professional Experience</div>
+          ${jobsHTML}
+        </div>
+        ${atsHTML}
+      </div>
+      <div class="rb-side">
+        ${statsHTML}
+        ${skillTagsHTML}
+        ${progHTML}
+        ${eduHTML}
+        ${openToHTML}
+      </div>
+    </div>`;
+  document.getElementById('resume-output').innerHTML=html;
+}
+
+// ─── INIT ─────────────────────────────────────────────
+(function init(){
+  const saved=localStorage.getItem('fazle-resume-cfg');
+  if(saved){try{cfg=JSON.parse(saved);}catch(e){cfg=JSON.parse(JSON.stringify(DEFAULTS));}}
+  else{cfg=JSON.parse(JSON.stringify(DEFAULTS));}
+  populateForm();
+  renderResume();
+  setAccentCSS(cfg.accentColor||'#2e7eed');
+  // Apply admin UI state on load
+  const adminLoggedIn = isAdminLoggedIn();
+  applyAdminUI(adminLoggedIn);
+  if(!adminLoggedIn){
+    // Hide config panel for non-admins
+    const panel = document.getElementById('config-panel');
+    panel.classList.add('hidden');
+    panelOpen = false;
+  }
+})();
+</script>
+</body>
+</html>
